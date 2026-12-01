@@ -38,5 +38,11 @@ Provider-neutral, deterministic validation, explicit versioning, deny-by-default
 ## Getting involved
 Read [the roadmap](ROADMAP.md) and [architecture](docs/ARCHITECTURE.md). Package installation instructions will be published only after a verified release.
 
+## Sponsorship
+
+[GitHub Sponsors](https://github.com/sponsors/JavierQuinan) helps fund development of open agent contracts, conformance fixtures, documentation and security review. Core is currently in foundation and specification development; sponsorship does not imply a released runtime or guaranteed deliverables.
+
+Dedicated development or maintenance requires a separate written agreement.
+
 ## License
 Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Third-party names do not imply endorsement.
