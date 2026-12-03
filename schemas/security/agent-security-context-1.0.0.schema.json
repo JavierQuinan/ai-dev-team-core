@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.raizo.dev/security/agent-security-context-1.0.0.schema.json",
+  "title": "Agent Security Context",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "agent", "execution", "tool", "destination", "authorization", "credential"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "agent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["agent_id", "tenant_id"],
+      "properties": {
+        "agent_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "tenant_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "role": {"type": ["string", "null"], "maxLength": 128}
+      }
+    },
+    "execution": {
+      "type": "object", "additionalProperties": false,
+      "required": ["run_id", "task_id"],
+      "properties": {
+        "run_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "task_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "parent_run_id": {"type": ["string", "null"], "maxLength": 128}
+      }
+    },
+    "tool": {
+      "type": "object", "additionalProperties": false,
+      "required": ["tool_id", "action"],
+      "properties": {
+        "tool_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "action": {"type": "string", "minLength": 1, "maxLength": 128},
+        "risk": {"enum": ["low", "medium", "high", "critical"]}
+      }
+    },
+    "destination": {
+      "type": "object", "additionalProperties": false,
+      "required": ["provider", "scheme", "host"],
+      "properties": {
+        "provider": {"type": "string", "minLength": 1, "maxLength": 128},
+        "scheme": {"enum": ["https", "http", "unix", "local"]},
+        "host": {"type": "string", "minLength": 1, "maxLength": 253},
+        "port": {"type": ["integer", "null"], "minimum": 1, "maximum": 65535}
+      }
+    },
+    "authorization": {
+      "type": "object", "additionalProperties": false,
+      "required": ["decision", "policy_id", "decided_by"],
+      "properties": {
+        "decision": {"enum": ["allow", "deny", "require_approval"]},
+        "policy_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "decided_by": {"type": "string", "minLength": 1, "maxLength": 128},
+        "approval_id": {"type": ["string", "null"], "maxLength": 128}
+      }
+    },
+    "credential": {
+      "type": "object", "additionalProperties": false,
+      "required": ["credential_ref", "scope", "expires_at", "bound_tenant_id", "bound_agent_id", "bound_run_id", "bound_tool_id", "bound_destination"],
+      "properties": {
+        "credential_ref": {"type": "string", "minLength": 1, "maxLength": 256},
+        "scope": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 128}},
+        "expires_at": {"type": "string", "format": "date-time"},
+        "bound_tenant_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "bound_agent_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "bound_run_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "bound_tool_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "bound_destination": {"type": "string", "minLength": 1, "maxLength": 512}
+      }
+    }
+  }
+}
