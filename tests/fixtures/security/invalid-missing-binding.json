@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "agent": {"agent_id": "agent-a", "tenant_id": "tenant-a"},
+  "execution": {"run_id": "run-a", "task_id": "task-a"},
+  "tool": {"tool_id": "github", "action": "read"},
+  "destination": {"provider": "github", "scheme": "https", "host": "api.github.com"},
+  "authorization": {"decision": "allow", "policy_id": "policy-a", "decided_by": "agentshield"},
+  "credential": {
+    "credential_ref": "broker://grant/123",
+    "scope": ["read"],
+    "expires_at": "2027-01-01T00:00:00Z",
+    "bound_tenant_id": "tenant-a",
+    "bound_agent_id": "agent-a",
+    "bound_run_id": "run-a",
+    "bound_destination": "github|https://api.github.com"
+  }
+}
