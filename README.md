@@ -11,7 +11,7 @@
 
 </div>
 
-> Status: foundation and specification development. No stable runtime or package release is claimed.
+> [Contract profile 1.0.0](docs/CONTRACTS.md) includes executable local validators and synthetic fixtures. No package release is claimed.
 
 Core defines portable, versioned contracts for agent roles, task graphs, handoffs, evidence, permissions and evaluation. It is not a hosted service, provider client or commercial orchestration engine.
 
