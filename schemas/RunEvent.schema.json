@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/JavierQuinan/ai-dev-team-core/schemas/1.0.0/RunEvent.schema.json",
+  "title": "RunEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "tenant_id",
+    "workspace_id",
+    "agent_id",
+    "task_id",
+    "run_id",
+    "operation",
+    "security_ref",
+    "contract_revision",
+    "correlation_id",
+    "timestamp",
+    "status",
+    "sequence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "tenant_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "workspace_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "agent_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "task_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "run_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "operation": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "security_ref": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "contract_revision": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "correlation_id": {
+      "$ref": "common.schema.json#/$defs/correlation_id"
+    },
+    "timestamp": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "status": {
+      "enum": [
+        "received",
+        "authorized",
+        "running",
+        "completed",
+        "denied",
+        "cancelled",
+        "interrupted",
+        "failed",
+        "unknown"
+      ]
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    }
+  }
+}

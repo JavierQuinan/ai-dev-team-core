@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "tenant_id": "a",
+  "workspace_id": "ws",
+  "agent_id": "agent",
+  "task_id": "task",
+  "run_id": "run",
+  "operation": "one",
+  "contract_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "security_ref": "context-1",
+  "correlation_id": "00000000-0000-4000-8000-000000000001",
+  "timestamp": "2026-01-01T00:00:00Z",
+  "status": "completed",
+  "sequence": 1
+}

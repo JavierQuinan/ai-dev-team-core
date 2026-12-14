@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "tenant_id": "a",
+  "workspace_id": "ws",
+  "agent_id": "agent",
+  "task_id": "task",
+  "run_id": "run",
+  "operation": "one",
+  "repository": "example/project",
+  "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "objective": "Record a synthetic digest",
+  "ownership": {
+    "read": [
+      "src/input.txt"
+    ],
+    "write": []
+  },
+  "dependencies": [],
+  "contract_revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "frozen": true,
+  "budget": {
+    "tokens": 1000,
+    "seconds": 60
+  },
+  "deadline": "2099-01-01T00:00:00Z",
+  "capabilities": [
+    "record"
+  ],
+  "acceptance_criteria": [
+    "One observed artifact"
+  ],
+  "stop_conditions": [
+    "Missing audit"
+  ],
+  "recovery": "Reconcile before resuming",
+  "security_ref": "context-1",
+  "expected_output": "Digest reference"
+}

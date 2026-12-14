@@ -1,0 +1,638 @@
+{
+  "vectors": [
+    {
+      "name": "TaskPacket valid",
+      "kind": "TaskPacket",
+      "patch": {},
+      "ok": true
+    },
+    {
+      "name": "TaskPacket unknown version",
+      "kind": "TaskPacket",
+      "patch": {
+        "schema_version": "2.0.0"
+      },
+      "ok": false
+    },
+    {
+      "name": "TaskPacket extra authority",
+      "kind": "TaskPacket",
+      "patch": {
+        "authorized": true
+      },
+      "ok": false
+    },
+    {
+      "name": "TaskPacket unknown identifier",
+      "kind": "TaskPacket",
+      "patch": {
+        "task_id": null
+      },
+      "ok": false
+    },
+    {
+      "name": "TaskPacket missing tenant",
+      "kind": "TaskPacket",
+      "patch": {
+        "tenant_id": ""
+      },
+      "ok": false
+    },
+    {
+      "name": "RunEvent valid",
+      "kind": "RunEvent",
+      "patch": {},
+      "ok": true
+    },
+    {
+      "name": "RunEvent unknown version",
+      "kind": "RunEvent",
+      "patch": {
+        "schema_version": "2.0.0"
+      },
+      "ok": false
+    },
+    {
+      "name": "RunEvent extra authority",
+      "kind": "RunEvent",
+      "patch": {
+        "authorized": true
+      },
+      "ok": false
+    },
+    {
+      "name": "RunEvent unknown identifier",
+      "kind": "RunEvent",
+      "patch": {
+        "task_id": null
+      },
+      "ok": false
+    },
+    {
+      "name": "RunEvent missing tenant",
+      "kind": "RunEvent",
+      "patch": {
+        "tenant_id": ""
+      },
+      "ok": false
+    },
+    {
+      "name": "AgentResult valid",
+      "kind": "AgentResult",
+      "patch": {},
+      "ok": true
+    },
+    {
+      "name": "AgentResult unknown version",
+      "kind": "AgentResult",
+      "patch": {
+        "schema_version": "2.0.0"
+      },
+      "ok": false
+    },
+    {
+      "name": "AgentResult extra authority",
+      "kind": "AgentResult",
+      "patch": {
+        "authorized": true
+      },
+      "ok": false
+    },
+    {
+      "name": "AgentResult unknown identifier",
+      "kind": "AgentResult",
+      "patch": {
+        "task_id": null
+      },
+      "ok": false
+    },
+    {
+      "name": "AgentResult missing tenant",
+      "kind": "AgentResult",
+      "patch": {
+        "tenant_id": ""
+      },
+      "ok": false
+    },
+    {
+      "name": "false freeze",
+      "kind": "TaskPacket",
+      "patch": {
+        "frozen": false
+      },
+      "ok": false
+    },
+    {
+      "name": "self dependency",
+      "kind": "TaskPacket",
+      "patch": {
+        "dependencies": [
+          "task"
+        ]
+      },
+      "ok": false
+    },
+    {
+      "name": "non UTC",
+      "kind": "TaskPacket",
+      "patch": {
+        "deadline": "2028-01-01T00:00:00+03:00"
+      },
+      "ok": false
+    },
+    {
+      "name": "calendar",
+      "kind": "TaskPacket",
+      "patch": {
+        "deadline": "2028-02-30T00:00:00Z"
+      },
+      "ok": false
+    },
+    {
+      "name": "duplicate capabilities",
+      "kind": "TaskPacket",
+      "patch": {
+        "capabilities": [
+          "read",
+          "read"
+        ]
+      },
+      "ok": false
+    },
+    {
+      "name": "missing criteria",
+      "kind": "TaskPacket",
+      "patch": {
+        "acceptance_criteria": []
+      },
+      "ok": false
+    },
+    {
+      "name": "budget exceeded",
+      "kind": "TaskPacket",
+      "patch": {
+        "budget": {
+          "tokens": 4294967296,
+          "seconds": 60
+        }
+      },
+      "ok": false
+    },
+    {
+      "name": "boolean seconds",
+      "kind": "TaskPacket",
+      "patch": {
+        "budget": {
+          "tokens": 1,
+          "seconds": true
+        }
+      },
+      "ok": false
+    },
+    {
+      "name": "unknown sha",
+      "kind": "TaskPacket",
+      "patch": {
+        "sha": "main"
+      },
+      "ok": false
+    },
+    {
+      "name": "non hex digest",
+      "kind": "TaskPacket",
+      "patch": {
+        "contract_revision": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"
+      },
+      "ok": false
+    },
+    {
+      "name": "relative escape",
+      "kind": "TaskPacket",
+      "patch": {
+        "ownership": {
+          "read": [],
+          "write": [
+            "../file"
+          ]
+        }
+      },
+      "ok": false
+    },
+    {
+      "name": "reserved filename",
+      "kind": "TaskPacket",
+      "patch": {
+        "ownership": {
+          "read": [
+            "CON.txt"
+          ],
+          "write": []
+        }
+      },
+      "ok": false
+    },
+    {
+      "name": "same writer overlapping mode",
+      "kind": "TaskPacket",
+      "patch": {
+        "ownership": {
+          "read": [
+            "Tree/file"
+          ],
+          "write": [
+            "tree"
+          ]
+        }
+      },
+      "ok": false
+    },
+    {
+      "name": "partial id",
+      "kind": "TaskPacket",
+      "patch": {
+        "task_id": "task\n"
+      },
+      "ok": false
+    },
+    {
+      "name": "Unicode objective",
+      "kind": "TaskPacket",
+      "patch": {
+        "objective": "Prüfung 🌱"
+      },
+      "ok": true
+    },
+    {
+      "name": "no evidence",
+      "kind": "AgentResult",
+      "patch": {
+        "evidence": []
+      },
+      "ok": false
+    },
+    {
+      "name": "ambiguous ref",
+      "kind": "AgentResult",
+      "patch": {
+        "evidence": [
+          {
+            "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "artifact_ref": "artifact-1",
+            "provenance": "runtime-1",
+            "command": "record",
+            "exit_code": 0
+          },
+          {
+            "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "artifact_ref": "artifact-1",
+            "provenance": "runtime-1",
+            "command": "record",
+            "exit_code": 0
+          }
+        ]
+      },
+      "ok": false
+    },
+    {
+      "name": "invalid event sequence",
+      "kind": "RunEvent",
+      "patch": {
+        "sequence": 0
+      },
+      "ok": false
+    },
+    {
+      "name": "unresolved completion",
+      "kind": "AgentResult",
+      "patch": {
+        "unresolved": [
+          "blocked"
+        ]
+      },
+      "ok": false
+    },
+    {
+      "name": "terminal status",
+      "kind": "AgentResult",
+      "patch": {
+        "status": "running"
+      },
+      "ok": false
+    },
+    {
+      "name": "no claim",
+      "kind": "AgentResult",
+      "patch": {
+        "status": "unknown",
+        "evidence": []
+      },
+      "ok": true
+    },
+    {
+      "name": "unknown code",
+      "kind": "AgentResult",
+      "patch": {
+        "evidence": [
+          {
+            "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "artifact_ref": "artifact-1",
+            "provenance": "runtime-1",
+            "command": "record",
+            "exit_code": 10
+          }
+        ]
+      },
+      "ok": false
+    }
+  ],
+  "graph": [
+    {
+      "name": "disjoint",
+      "patch": [
+        {
+          "ownership": {
+            "read": [],
+            "write": [
+              "src"
+            ]
+          }
+        },
+        {
+          "task_id": "c",
+          "operation": "c",
+          "ownership": {
+            "read": [],
+            "write": [
+              "docs"
+            ]
+          }
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "duplicate operation",
+      "patch": [
+        {
+          "ownership": {
+            "read": [],
+            "write": [
+              "src"
+            ]
+          }
+        },
+        {
+          "task_id": "c",
+          "operation": "one",
+          "ownership": {
+            "read": [],
+            "write": [
+              "docs"
+            ]
+          }
+        }
+      ],
+      "ok": false
+    },
+    {
+      "name": "unknown dependency",
+      "patch": [
+        {
+          "dependencies": [
+            "missing"
+          ]
+        }
+      ],
+      "ok": false
+    },
+    {
+      "name": "cycle",
+      "patch": [
+        {
+          "ownership": {
+            "read": [],
+            "write": [
+              "src"
+            ]
+          },
+          "dependencies": [
+            "b"
+          ]
+        },
+        {
+          "task_id": "b",
+          "operation": "b",
+          "ownership": {
+            "read": [],
+            "write": [
+              "SRC/file"
+            ]
+          },
+          "dependencies": [
+            "task"
+          ]
+        }
+      ],
+      "ok": false
+    },
+    {
+      "name": "write collision",
+      "patch": [
+        {
+          "ownership": {
+            "read": [],
+            "write": [
+              "src"
+            ]
+          }
+        },
+        {
+          "task_id": "b",
+          "operation": "b",
+          "ownership": {
+            "read": [],
+            "write": [
+              "SRC/file"
+            ]
+          }
+        }
+      ],
+      "ok": false
+    },
+    {
+      "name": "read collision",
+      "patch": [
+        {
+          "ownership": {
+            "read": [],
+            "write": [
+              "src"
+            ]
+          }
+        },
+        {
+          "task_id": "c",
+          "operation": "c",
+          "ownership": {
+            "read": [
+              "src/a"
+            ],
+            "write": [
+              "docs"
+            ]
+          }
+        }
+      ],
+      "ok": false
+    },
+    {
+      "name": "read sharing",
+      "patch": [
+        {},
+        {
+          "task_id": "c",
+          "operation": "c",
+          "ownership": {
+            "read": [
+              "src/input.txt"
+            ],
+            "write": []
+          }
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "serialized",
+      "patch": [
+        {
+          "ownership": {
+            "read": [],
+            "write": [
+              "src"
+            ]
+          }
+        },
+        {
+          "task_id": "b",
+          "operation": "b",
+          "ownership": {
+            "read": [],
+            "write": [
+              "SRC/file"
+            ]
+          },
+          "dependencies": [
+            "task"
+          ]
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "transitive",
+      "patch": [
+        {
+          "ownership": {
+            "read": [],
+            "write": [
+              "src"
+            ]
+          }
+        },
+        {
+          "task_id": "b",
+          "operation": "b",
+          "ownership": {
+            "read": [],
+            "write": [
+              "SRC/file"
+            ]
+          },
+          "dependencies": [
+            "c"
+          ]
+        },
+        {
+          "task_id": "c",
+          "operation": "c",
+          "ownership": {
+            "read": [],
+            "write": [
+              "docs"
+            ]
+          },
+          "dependencies": [
+            "task"
+          ]
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "freeze mismatch",
+      "patch": [
+        {
+          "ownership": {
+            "read": [],
+            "write": [
+              "src"
+            ]
+          }
+        },
+        {
+          "task_id": "c",
+          "operation": "c",
+          "ownership": {
+            "read": [],
+            "write": [
+              "docs"
+            ]
+          },
+          "contract_revision": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        }
+      ],
+      "ok": false
+    }
+  ],
+  "returned": [
+    {
+      "name": "matches",
+      "patch": {},
+      "ok": true
+    },
+    {
+      "name": "wrong tenant",
+      "patch": {
+        "tenant_id": "b"
+      },
+      "ok": false
+    },
+    {
+      "name": "wrong contract",
+      "patch": {
+        "contract_revision": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "ok": false
+    },
+    {
+      "name": "unexpected write",
+      "patch": {
+        "changed_paths": [
+          "src/input.txt"
+        ]
+      },
+      "ok": false
+    },
+    {
+      "name": "over budget",
+      "patch": {
+        "usage": {
+          "tokens": 1001,
+          "seconds": 1
+        }
+      },
+      "ok": false
+    }
+  ]
+}
